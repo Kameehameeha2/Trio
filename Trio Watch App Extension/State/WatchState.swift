@@ -808,6 +808,8 @@ import WidgetKit
 
         if let carbSuggestions = message[WatchMessageKeys.quickPickCarbSuggestions] as? [NSNumber] {
             quickPickCarbSuggestions = carbSuggestions.map(\.decimalValue)
+        }
+        
         if let raw = message[WatchMessageKeys.complicationCornerValue] as? String {
             complicationCornerValue = WatchComplicationValue(rawValue: raw) ?? WatchComplicationDefaults.cornerValue
         }
