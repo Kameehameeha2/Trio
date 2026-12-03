@@ -62,6 +62,10 @@ import WidgetKit
     var bolusIncrement: Decimal = 0.05
     var confirmBolusFaster: Bool = false
 
+    // Quick-Pick Treatments
+    var enableQuickPickTreatments: Bool = false
+    var quickPickBolusSuggestions: [Decimal] = []
+    var quickPickCarbSuggestions: [Decimal] = []
     var complicationCornerValue: WatchComplicationValue = WatchComplicationDefaults.cornerValue
     var complicationSecondaryValue: WatchComplicationValue = WatchComplicationDefaults.secondaryValue
     var complicationStaleMinutes: Int = WatchComplicationDefaults.staleMinutes
@@ -814,6 +818,18 @@ import WidgetKit
             }
         }
 
+        if let enableQuickPickTreatments = message[WatchMessageKeys.enableQuickPickTreatments] as? Bool {
+            self.enableQuickPickTreatments = enableQuickPickTreatments
+        }
+
+        if let bolusSuggestions = message[WatchMessageKeys.quickPickBolusSuggestions] as? [NSNumber] {
+            quickPickBolusSuggestions = bolusSuggestions.map(\.decimalValue)
+        }
+
+        if let carbSuggestions = message[WatchMessageKeys.quickPickCarbSuggestions] as? [NSNumber] {
+            quickPickCarbSuggestions = carbSuggestions.map(\.decimalValue)
+        }
+        
         if let raw = message[WatchMessageKeys.complicationCornerValue] as? String {
             complicationCornerValue = WatchComplicationValue(rawValue: raw) ?? WatchComplicationDefaults.cornerValue
         }

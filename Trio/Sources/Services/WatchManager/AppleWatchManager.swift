@@ -229,7 +229,16 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
             let tempTargetPresetObjects: [TempTargetStored] = try await CoreDataStack.shared
                 .getNSManagedObject(with: tempTargetPresetIds, context: context)
 
-            let watchState: WatchState = await context.perform {
+            // Same suggestions as the Quick-Pick Treatments sheet on the Home screen
+            let enableQuickPickTreatments = settingsManager.settings.enableQuickPickTreatments
+            let quickPickBolusSuggestions = await enableQuickPickTreatments
+                ? loadQuickPickBolusSuggestions(maxBolusUnits: Double(settingsManager.pumpSettings.maxBolus))
+                : []
+            let quickPickCarbSuggestions = await enableQuickPickTreatments
+                ? loadQuickPickCarbSuggestions(maxCarbs: settingsManager.settings.maxCarbs)
+                : []
+
+            return await context.perform {
                 var watchState = WatchState(date: Date())
                 watchState.snoozeUntilDate = UserDefaults.standard
                     .object(forKey: "UserNotificationsManager.snoozeUntilDate") as? Date ?? .distantPast
@@ -382,6 +391,9 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
                 watchState.maxProtein = self.settingsManager.settings.maxProtein
                 watchState.bolusIncrement = self.settingsManager.preferences.bolusIncrement
                 watchState.confirmBolusFaster = self.settingsManager.settings.confirmBolusFaster
+                watchState.enableQuickPickTreatments = enableQuickPickTreatments
+                watchState.quickPickBolusSuggestions = quickPickBolusSuggestions
+                watchState.quickPickCarbSuggestions = quickPickCarbSuggestions
 
                 watchState.complicationCornerValue = self.settingsManager.settings.watchComplicationCornerValue
                 watchState.complicationSecondaryValue = self.settingsManager.settings.watchComplicationSecondaryValue
@@ -489,7 +501,6 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
                 return watchState
             }
 
-            return watchState
         } catch {
             warning(.watch, "Building watch state failed", error: error)
             return nil
@@ -596,6 +607,9 @@ final class BaseWatchManager: NSObject, WCSessionDelegate, Injectable, WatchMana
             WatchMessageKeys.maxProtein: state.maxProtein,
             WatchMessageKeys.bolusIncrement: state.bolusIncrement,
             WatchMessageKeys.confirmBolusFaster: state.confirmBolusFaster,
+            WatchMessageKeys.enableQuickPickTreatments: state.enableQuickPickTreatments,
+            WatchMessageKeys.quickPickBolusSuggestions: state.quickPickBolusSuggestions,
+            WatchMessageKeys.quickPickCarbSuggestions: state.quickPickCarbSuggestions,
             WatchMessageKeys.complicationCornerValue: state.complicationCornerValue.rawValue,
             WatchMessageKeys.complicationSecondaryValue: state.complicationSecondaryValue.rawValue,
             WatchMessageKeys.complicationStaleMinutes: state.complicationStaleMinutes,
