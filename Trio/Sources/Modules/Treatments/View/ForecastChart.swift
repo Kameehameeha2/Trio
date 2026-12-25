@@ -29,7 +29,10 @@ struct ForecastChart: View {
     var body: some View {
         VStack(spacing: 8) {
             forecastChartLabels
-            forecastChart
+
+                .padding(.bottom, 8)
+
+           // forecastChart
         }
     }
 

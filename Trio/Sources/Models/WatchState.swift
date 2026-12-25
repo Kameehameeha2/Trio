@@ -32,6 +32,10 @@ struct WatchState: Hashable, Equatable, Sendable, Encodable, Decodable {
     var confirmBolusFaster: Bool = false
     var watchUsageMode: WatchUsageMode = .companion
 
+    // Quick-Pick Treatments
+    var enableQuickPickTreatments: Bool = false
+    var quickPickBolusSuggestions: [Decimal] = []
+    var quickPickCarbSuggestions: [Decimal] = []
     var complicationCornerValue: WatchComplicationValue = WatchComplicationDefaults.cornerValue
     var complicationSecondaryValue: WatchComplicationValue = WatchComplicationDefaults.secondaryValue
     var complicationStaleMinutes: Int = WatchComplicationDefaults.staleMinutes
@@ -97,6 +101,9 @@ struct WatchState: Hashable, Equatable, Sendable, Encodable, Decodable {
             lhs.maxProtein == rhs.maxProtein &&
             lhs.bolusIncrement == rhs.bolusIncrement &&
             lhs.confirmBolusFaster == rhs.confirmBolusFaster &&
+            lhs.enableQuickPickTreatments == rhs.enableQuickPickTreatments &&
+            lhs.quickPickBolusSuggestions == rhs.quickPickBolusSuggestions &&
+            lhs.quickPickCarbSuggestions == rhs.quickPickCarbSuggestions &&
             lhs.complicationCornerValue == rhs.complicationCornerValue &&
             lhs.complicationSecondaryValue == rhs.complicationSecondaryValue &&
             lhs.complicationStaleMinutes == rhs.complicationStaleMinutes &&
@@ -139,6 +146,9 @@ struct WatchState: Hashable, Equatable, Sendable, Encodable, Decodable {
         hasher.combine(bolusIncrement)
         hasher.combine(confirmBolusFaster)
         hasher.combine(watchUsageMode)
+        hasher.combine(enableQuickPickTreatments)
+        hasher.combine(quickPickBolusSuggestions)
+        hasher.combine(quickPickCarbSuggestions)
         hasher.combine(complicationCornerValue)
         hasher.combine(complicationSecondaryValue)
         hasher.combine(complicationStaleMinutes)

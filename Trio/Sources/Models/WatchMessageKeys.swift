@@ -58,6 +58,10 @@ enum WatchMessageKeys {
     static let confirmBolusFaster = "confirmBolusFaster"
     static let watchUsageMode = "watchUsageMode"
 
+    // Quick-Pick Treatments
+    static let enableQuickPickTreatments = "enableQuickPickTreatments"
+    static let quickPickBolusSuggestions = "quickPickBolusSuggestions"
+    static let quickPickCarbSuggestions = "quickPickCarbSuggestions"
     static let lowGlucoseLimit = "lowGlucoseLimit"
     static let highGlucoseLimit = "highGlucoseLimit"
 
